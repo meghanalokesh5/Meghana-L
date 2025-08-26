@@ -1,0 +1,18 @@
+version: "0.1"
+globalTimeout: 30
+testSuiteTimeout: 30
+testSuiteStep:10
+
+runson: chrome
+
+retryOnFailure: 3
+
+String browser = System.getProperty("browser", "chrome");
+WebDriver driver;
+
+if(browser.equalsIgnoreCase("chrome")) {
+driver = new ChromeDriver();
+} else if(browser.equalsIgnoreCase("firefox")) {
+driver = new FirefoxDriver();
+}
+
